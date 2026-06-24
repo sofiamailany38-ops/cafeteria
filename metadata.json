@@ -1,0 +1,6 @@
+{
+  "name": "Two Hearts Coffeehouse",
+  "description": "Premium cozy editorial experience for Two Hearts Coffeehouse in Florianópolis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

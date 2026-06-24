@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two Hearts Coffeehouse — Editorial Experience & Specialty Coffee in Florianópolis</title>
+    <meta name="description" content="A warm and inviting premium cozy American Old Money café blended with Brazilian hospitality. Freshly brewed specialty coffee and handcrafted bakery delicacies in Florianópolis for over 7 years." />
+    <meta name="keywords" content="Coffeehouse em Florianópolis, specialty coffee, Two Hearts Coffeehouse, Rebecca Santana, bakery, café Floripa, Old Money aesthetic" />
+    <meta name="author" content="Two Hearts Coffeehouse & Vibe Studio" />
+    
+    <!-- Open Graph SEO -->
+    <meta property="og:title" content="Two Hearts Coffeehouse — Editorial Experience" />
+    <meta property="og:description" content="Serving sweet memories for over 7 years. Timeless American heritage elegance meets warm Brazilian hospitality." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Google Fonts: Playfair Display, Montserrat, Herr Von Muellerhoff -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+    <!-- REQUIRED CDN SCRIPTS IN EXACT ORDER: 1. Tailwind, 2. GSAP, 3. ScrollTrigger, 4. Lucide -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: '#FDFBF7',
+              wine: '#4A0E0E',
+              gold: '#D4A373',
+              charcoal: '#2D2424',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+              signature: ['"Herr Von Muellerhoff"', 'cursive'],
+            },
+            boxShadow: {
+              paper: '0 4px 20px -2px rgba(74, 14, 14, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03)',
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      /* Base Styling & Pure CSS Subtle Grain Texture */
+      body {
+        background-color: #FDFBF7;
+        color: #2D2424;
+        font-family: 'Montserrat', sans-serif;
+        overflow-x: hidden;
+        /* Subtle warm paper grain background via CSS */
+        background-image: radial-gradient(#D4A373 0.45px, transparent 0.45px), radial-gradient(#4A0E0E 0.35px, #FDFBF7 0.35px);
+        background-size: 28px 28px;
+        background-position: 0 0, 14px 14px;
+        background-attachment: fixed;
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #FDFBF7;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #D4A373;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #4A0E0E;
+      }
+
+      /* Editorial text selection */
+      ::selection {
+        background-color: #4A0E0E;
+        color: #FDFBF7;
+      }
+
+      /* Classic menu leader dot line */
+      .menu-dots {
+        background-image: radial-gradient(circle, #D4A373 1px, transparent 1.5px);
+        background-size: 8px 1px;
+        background-repeat: repeat-x;
+        background-position: center bottom 4px;
+      }
+
+      .menu-dots-dark {
+        background-image: radial-gradient(circle, #4A0E0E 1px, transparent 1.5px);
+        background-size: 8px 1px;
+        background-repeat: repeat-x;
+        background-position: center bottom 4px;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen flex flex-col justify-between selection:bg-[#4A0E0E] selection:text-[#FDFBF7]">
+
+    <!-- ==========================================
+         1. LOGO & NAV
+         ========================================== -->
+    <header class="sticky top-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b border-[#D4A373]/30 shadow-sm transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        
+        <!-- Brand & SVG Logo: Two Intertwined Hearts in Fine Lines (Wine Red) -->
+        <a href="#home" id="brand-logo-btn" class="group flex items-center gap-3.5 text-left focus:outline-none cursor-pointer">
+          <div class="relative w-11 h-11 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+            <svg viewBox="0 0 100 100" class="w-11 h-11 stroke-[#4A0E0E] fill-none stroke-[2.2] overflow-visible" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Heart 1 (Left tilted) -->
+              <path d="M 38 32 C 38 18, 18 18, 18 32 C 18 48, 45 66, 45 66 C 45 66, 52 56, 56 48" class="transition-all duration-400 group-hover:stroke-[#D4A373]" />
+              <!-- Heart 2 (Right tilted & intertwined) -->
+              <path d="M 45 44 C 49 36, 58 35, 58 35 C 58 18, 78 18, 78 32 C 78 48, 55 66, 55 66 C 55 66, 28 48, 28 32 C 28 25, 32 20, 38 20" />
+            </svg>
+            <div class="absolute inset-0 rounded-full border border-[#D4A373]/40 scale-110 opacity-30 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500"></div>
+          </div>
+
+          <div>
+            <span class="block font-serif text-xl sm:text-2xl tracking-wider font-bold text-[#4A0E0E] uppercase leading-none">
+              Two Hearts
+            </span>
+            <span class="block text-[9.5px] sm:text-[11px] tracking-[0.25em] font-sans text-[#D4A373] uppercase font-semibold mt-1">
+              Coffeehouse • EST. 2018
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Hierarchy -->
+        <nav class="hidden md:flex items-center gap-8 text-xs sm:text-sm tracking-[0.18em] uppercase font-semibold text-[#2D2424]/80">
+          <a href="#home" id="nav-home-link" class="relative py-1 text-[#4A0E0E] transition-colors duration-300 hover:text-[#D4A373]">
+            The Experience
+          </a>
+          <a href="#section-story" id="nav-story-link" class="py-1 transition-colors duration-300 hover:text-[#4A0E0E]">
+            Our Heritage
+          </a>
+          <a href="#section-location" id="nav-location-link" class="py-1 transition-colors duration-300 hover:text-[#4A0E0E]">
+            Location & Hours
+          </a>
+          <a href="#menu" id="nav-menu-link" class="py-1 transition-colors duration-300 hover:text-[#4A0E0E]">
+            Editorial Menu
+          </a>
+        </nav>
+
+        <!-- CTA "MENU" Button with Elegant Hover & GSAP Scale -->
+        <div class="flex items-center gap-3">
+          <button id="nav-menu-btn" class="relative overflow-hidden group border border-[#4A0E0E] bg-[#4A0E0E] text-[#FDFBF7] px-6 py-2.5 rounded-[2px] shadow-sm text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold cursor-pointer transition-all duration-500">
+            <!-- Smooth Fill Background Effect -->
+            <span class="absolute inset-0 bg-[#D4A373] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
+            <span class="relative z-10 group-hover:text-[#4A0E0E] transition-colors duration-500 flex items-center gap-2">
+              <i data-lucide="coffee" class="w-4 h-4 transition-transform duration-500 group-hover:rotate-12"></i>
+              <span id="nav-menu-btn-text">Menu</span>
+            </span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+
+    <!-- ==========================================
+         MAIN CONTENT AREA (SIMULATING 2 PAGES)
+         ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8">
+
+      <!-- =========================================================================
+           VIEW 1: HOME (THE EXPERIENCE)
+           ========================================================================= -->
+      <div id="view-home" class="block animate-fade-in">
+
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[82vh] flex flex-col justify-center items-center text-center pt-8 pb-16 overflow-hidden">
+          
+          <!-- Editorial Top Tagline -->
+          <div class="inline-flex items-center gap-2.5 px-5 py-1.5 border border-[#D4A373]/60 rounded-full bg-[#FDFBF7] shadow-sm mb-8">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#D4A373]"></i>
+            <span class="text-[10px] sm:text-xs tracking-[0.28em] uppercase font-bold text-[#4A0E0E]">
+              Florianópolis • Old Money Aesthetic & Warm Hospitality
+            </span>
+          </div>
+
+          <!-- Main Title with GSAP Letter-by-Letter Reveal -->
+          <h1 id="hero-title" class="font-serif text-[#4A0E0E] font-normal leading-[1.08] mb-6 tracking-tight select-none py-1" style="font-size: clamp(2.85rem, 8.2vw, 6.75rem);">
+            <span class="inline-block mr-3 sm:mr-6 overflow-hidden">
+              <span class="hero-letter inline-block">T</span><span class="hero-letter inline-block">w</span><span class="hero-letter inline-block">o</span>
+            </span>
+            <span class="inline-block mr-3 sm:mr-6 overflow-hidden">
+              <span class="hero-letter inline-block">H</span><span class="hero-letter inline-block">e</span><span class="hero-letter inline-block">a</span><span class="hero-letter inline-block">r</span><span class="hero-letter inline-block">t</span><span class="hero-letter inline-block">s</span>
+            </span>
+            <span class="inline-block overflow-hidden">
+              <span class="hero-letter inline-block">C</span><span class="hero-letter inline-block">o</span><span class="hero-letter inline-block">f</span><span class="hero-letter inline-block">f</span><span class="hero-letter inline-block">e</span><span class="hero-letter inline-block">e</span><span class="hero-letter inline-block">h</span><span class="hero-letter inline-block">o</span><span class="hero-letter inline-block">u</span><span class="hero-letter inline-block">s</span><span class="hero-letter inline-block">e</span>
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p id="hero-subtitle" class="font-serif italic text-xl sm:text-2xl md:text-3xl text-[#D4A373] tracking-wide max-w-2xl mb-12 font-light">
+            “Serving Our Community for Over 7 Years”
+          </p>
+
+          <!-- Persuasive Copywriting Block -->
+          <div id="hero-copy" class="max-w-3xl mx-auto bg-[#FDFBF7] border border-[#D4A373]/45 p-8 sm:p-12 rounded-[2px] shadow-paper mb-14 relative text-left sm:text-center">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#4A0E0E] text-[#FDFBF7] px-4 py-0.5 text-[10px] tracking-[0.25em] uppercase font-bold">
+              Editorial Manifesto
+            </div>
+            
+            <p class="font-sans text-sm sm:text-base md:text-lg leading-relaxed text-[#2D2424]/90 font-light mb-6">
+              A warm and inviting café nestled in the heart of Santa Catarina’s coastal capital. We believe that exceptional moments begin with freshly brewed specialty coffee, handcrafted beverages, and ancestral confectionery recipes.
+            </p>
+
+            <p class="font-sans text-xs sm:text-sm leading-relaxed text-[#2D2424]/75 font-normal tracking-wide">
+              Where timeless American heritage elegance meets the heartfelt warmth of Brazilian hospitality. Every roast is a slow tribute to tradition; every cup is an invitation to linger.
+            </p>
+
+            <div class="mt-8 pt-6 border-t border-[#D4A373]/30 flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+              <button id="hero-explore-btn" class="group relative inline-flex items-center gap-3 bg-[#4A0E0E] text-[#FDFBF7] px-8 py-3.5 rounded-[2px] text-xs sm:text-sm tracking-[0.2em] uppercase font-bold hover:bg-[#D4A373] hover:text-[#4A0E0E] transition-all duration-300 shadow-sm cursor-pointer">
+                <span>Explore The Editorial Menu</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+              </button>
+              <a href="#section-rebecca" class="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#4A0E0E] font-semibold hover:text-[#D4A373] transition-colors duration-300 py-2">
+                <span>Meet The Founder</span>
+                <i data-lucide="arrow-down" class="w-3.5 h-3.5 animate-bounce"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Badges Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-4xl pt-2">
+            <div class="p-6 border border-[#D4A373]/35 rounded-[2px] bg-[#FDFBF7] shadow-sm flex flex-col items-center group hover:border-[#4A0E0E] transition-colors duration-300">
+              <i data-lucide="heart" class="w-6 h-6 text-[#4A0E0E] mb-3 stroke-[1.5]"></i>
+              <span class="font-serif text-lg text-[#4A0E0E] font-semibold">7+ Years</span>
+              <span class="text-xs font-sans tracking-widest text-[#2D2424]/70 uppercase mt-1">Community Legacy</span>
+            </div>
+
+            <div class="p-6 border border-[#D4A373]/35 rounded-[2px] bg-[#FDFBF7] shadow-sm flex flex-col items-center group hover:border-[#4A0E0E] transition-colors duration-300">
+              <i data-lucide="award" class="w-6 h-6 text-[#D4A373] mb-3 stroke-[1.5]"></i>
+              <span class="font-serif text-lg text-[#4A0E0E] font-semibold">100% Bourbon</span>
+              <span class="text-xs font-sans tracking-widest text-[#2D2424]/70 uppercase mt-1">Specialty Roasts</span>
+            </div>
+
+            <div class="p-6 border border-[#D4A373]/35 rounded-[2px] bg-[#FDFBF7] shadow-sm flex flex-col items-center group hover:border-[#4A0E0E] transition-colors duration-300">
+              <i data-lucide="sparkles" class="w-6 h-6 text-[#4A0E0E] mb-3 stroke-[1.5]"></i>
+              <span class="font-serif text-lg text-[#4A0E0E] font-semibold">Levain Bakery</span>
+              <span class="text-xs font-sans tracking-widest text-[#2D2424]/70 uppercase mt-1">Handcrafted Daily</span>
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- EDITORIAL STORY & PHILOSOPHY -->
+        <section id="section-story" class="gsap-scroll-section py-20 border-t border-[#D4A373]/30">
+          <div class="max-w-4xl mx-auto text-center px-4">
+            <span class="text-xs tracking-[0.3em] font-bold uppercase text-[#D4A373] block mb-3">Our Heritage</span>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-[#4A0E0E] font-normal mb-8">
+              The Old Money Tradition of Slow Craft
+            </h2>
+            <div class="w-16 h-[1.5px] bg-[#D4A373] mx-auto mb-10"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-left text-sm sm:text-base text-[#2D2424]/85 leading-relaxed font-light">
+              <p>
+                Inspired by the unhurried elegance of classic American coffeehouses from Boston and New York, Two Hearts was born out of a desire to create a sanctuary. In 2018, we opened our doors in Florianópolis with a singular promise: never compromise on the provenance of our beans or the authenticity of our hospitality.
+              </p>
+              <p>
+                We source exclusively single-origin Yellow Bourbon arabica from high-altitude Brazilian micro-lots. Every loaf of sourdough and buttery brioche is fermented naturally for 24 hours in our kitchen. Here, time slows down, conversations deepen, and every guest is welcomed like family.
+              </p>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- PROPRIETÁRIA SECTION: REBECCA SANTANA -->
+        <section id="section-rebecca" class="gsap-scroll-section py-20 my-8">
+          <div class="max-w-4xl mx-auto bg-[#FDFBF7] border border-[#D4A373]/50 p-8 sm:p-14 rounded-[2px] shadow-paper relative">
+            <div class="absolute -top-4 right-8 bg-[#D4A373] text-[#4A0E0E] px-4 py-1 text-[10px] tracking-[0.25em] uppercase font-bold shadow-sm">
+              Founder's Note
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+              <div class="flex-1 text-left">
+                <i data-lucide="quote" class="w-10 h-10 text-[#D4A373]/40 mb-4"></i>
+                <h3 class="font-serif text-2xl sm:text-3xl text-[#4A0E0E] font-normal mb-4">
+                  “Coffee is the silent language of heartfelt hospitality.”
+                </h3>
+                <p class="font-sans text-sm sm:text-base text-[#2D2424]/80 leading-relaxed font-light mb-8">
+                  When we established Two Hearts Coffeehouse over seven years ago on this beautiful island, my dream was to bridge two worlds. I wanted the refined, cozy quietude of an old-school American study room blended seamlessly with the genuine, open-armed joy of Brazilian café afternoon gatherings. Thank you for being part of our story.
+                </p>
+
+                <div class="pt-4 border-t border-[#D4A373]/25 flex items-end justify-between flex-wrap gap-4">
+                  <div>
+                    <!-- Destaque para "Rebecca Santana" com tipografia manuscrita -->
+                    <span class="font-signature text-5xl sm:text-6xl text-[#4A0E0E] block -rotate-2 select-none">
+                      Rebecca Santana
+                    </span>
+                    <span class="text-[10px] tracking-[0.25em] uppercase font-bold text-[#D4A373] block mt-1">
+                      Founder & Master Roaster
+                    </span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[#4A0E0E]/60">
+                    <i data-lucide="coffee" class="w-5 h-5"></i>
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- LOCALIZAÇÃO & HORÁRIOS SECTION -->
+        <section id="section-location" class="gsap-scroll-section py-20 border-t border-[#D4A373]/30">
+          <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+              <span class="text-xs tracking-[0.3em] font-bold uppercase text-[#D4A373] block mb-3">Visit Our Sanctuary</span>
+              <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-[#4A0E0E] font-normal">
+                Location & Opening Hours
+              </h2>
+              <div class="w-16 h-[1.5px] bg-[#D4A373] mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+              
+              <!-- Address Card -->
+              <div class="bg-[#FDFBF7] border border-[#D4A373]/40 p-8 sm:p-10 rounded-[2px] shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="inline-flex items-center gap-2 text-[#4A0E0E] font-bold uppercase text-xs tracking-widest mb-6">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-[#D4A373]"></i>
+                    <span>Florianópolis Flagship</span>
+                  </div>
+                  
+                  <p class="font-serif text-2xl text-[#4A0E0E] mb-3 font-normal">
+                    Two Hearts Coffeehouse
+                  </p>
+                  <p class="font-sans text-sm sm:text-base text-[#2D2424]/80 leading-relaxed font-light">
+                    Rua Bocaiúva, 2125 — Centro<br />
+                    Florianópolis — SC, 88015-530<br />
+                    Brazil
+                  </p>
+                </div>
+
+                <!-- Stylized Vector Map Compass Badge (NO EXTERNAL IMAGES ALLOWED) -->
+                <div class="mt-8 pt-6 border-t border-[#D4A373]/20 flex items-center justify-between bg-[#D4A373]/10 p-4 rounded-[2px]">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-[#4A0E0E] text-[#FDFBF7] flex items-center justify-center font-serif text-xs font-bold">
+                      SC
+                    </div>
+                    <div>
+                      <span class="block text-[11px] font-bold text-[#4A0E0E] tracking-wider uppercase">Ilha da Magia</span>
+                      <span class="block text-[10px] text-[#2D2424]/60 font-mono">27°35'S • 48°33'W</span>
+                    </div>
+                  </div>
+                  <i data-lucide="compass" class="w-6 h-6 text-[#4A0E0E] animate-pulse"></i>
+                </div>
+              </div>
+
+              <!-- Hours Card -->
+              <div class="bg-[#FDFBF7] border border-[#D4A373]/40 p-8 sm:p-10 rounded-[2px] shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="inline-flex items-center gap-2 text-[#4A0E0E] font-bold uppercase text-xs tracking-widest mb-6">
+                    <i data-lucide="clock" class="w-4 h-4 text-[#D4A373]"></i>
+                    <span>Opening Hours</span>
+                  </div>
+
+                  <ul class="space-y-4 font-sans text-sm sm:text-base text-[#2D2424]/85 divide-y divide-[#D4A373]/20">
+                    <li class="flex justify-between pt-2 first:pt-0">
+                      <span class="font-medium">Monday — Friday</span>
+                      <span class="font-serif text-[#4A0E0E] font-semibold">7:30 AM — 8:00 PM</span>
+                    </li>
+                    <li class="flex justify-between pt-4">
+                      <span class="font-medium">Saturday</span>
+                      <span class="font-serif text-[#4A0E0E] font-semibold">8:30 AM — 8:00 PM</span>
+                    </li>
+                    <li class="flex justify-between pt-4">
+                      <span class="font-medium">Sunday & Holidays</span>
+                      <span class="font-serif text-[#4A0E0E] font-semibold">9:00 AM — 6:30 PM</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-[#D4A373]/20">
+                  <p class="text-xs text-[#2D2424]/70 italic font-serif">
+                    * Fresh batch of naturally fermented brioche and cinnamon rolls emerges daily at 8:00 AM and 3:30 PM.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+      <!-- END VIEW 1: HOME -->
+
+
+      <!-- =========================================================================
+           VIEW 2: MENU (O CARDÁPIO EDITORIAL)
+           ========================================================================= -->
+      <div id="view-menu" class="hidden animate-fade-in pt-4 pb-16">
+
+        <!-- Editorial Menu Header -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <button id="menu-back-btn" onclick="document.getElementById('nav-menu-btn').click();" class="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase font-bold text-[#4A0E0E] hover:text-[#D4A373] transition-colors mb-6 cursor-pointer border border-[#D4A373]/40 px-4 py-1.5 rounded-[2px] bg-[#FDFBF7]">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Return to Experience</span>
+          </button>
+          
+          <span class="text-xs tracking-[0.3em] font-bold uppercase text-[#D4A373] block mb-2">Curated Offerings</span>
+          <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl text-[#4A0E0E] font-normal tracking-tight mb-4">
+            The Editorial Menu
+          </h1>
+          <p class="font-serif italic text-base sm:text-lg text-[#2D2424]/80 font-light">
+            Artisanal specialty coffee, daily fermented levain sandwiches & ancestral confections.
+          </p>
+          <div class="w-20 h-[1.5px] bg-[#D4A373] mx-auto mt-6"></div>
+        </div>
+
+        <!-- Filter Category Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-14">
+          <button data-category="all" class="menu-filter-btn px-5 py-2 rounded-[2px] text-xs tracking-[0.18em] uppercase font-bold bg-[#4A0E0E] text-[#FDFBF7] border border-[#4A0E0E] shadow-sm transition-all cursor-pointer">
+            All Offerings
+          </button>
+          <button data-category="beverages" class="menu-filter-btn px-5 py-2 rounded-[2px] text-xs tracking-[0.18em] uppercase font-bold bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4A373]/50 hover:border-[#4A0E0E] transition-all cursor-pointer">
+            Beverages
+          </button>
+          <button data-category="sandwiches" class="menu-filter-btn px-5 py-2 rounded-[2px] text-xs tracking-[0.18em] uppercase font-bold bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4A373]/50 hover:border-[#4A0E0E] transition-all cursor-pointer">
+            Sandwiches
+          </button>
+          <button data-category="savory" class="menu-filter-btn px-5 py-2 rounded-[2px] text-xs tracking-[0.18em] uppercase font-bold bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4A373]/50 hover:border-[#4A0E0E] transition-all cursor-pointer">
+            Savory Snacks
+          </button>
+          <button data-category="desserts" class="menu-filter-btn px-5 py-2 rounded-[2px] text-xs tracking-[0.18em] uppercase font-bold bg-[#FDFBF7] text-[#4A0E0E] border border-[#D4A373]/50 hover:border-[#4A0E0E] transition-all cursor-pointer">
+            Cakes & Desserts
+          </button>
+        </div>
+
+
+        <!-- Menu 2-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-16 max-w-6xl mx-auto">
+
+          <!-- CATEGORY 1: BEVERAGES -->
+          <div class="menu-category-block" data-category-id="beverages">
+            <div class="border-b-2 border-[#D4A373] pb-3 mb-8 flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-[#4A0E0E]">
+                BEVERAGES
+              </h2>
+              <span class="text-xs font-sans italic text-[#D4A373]">100% Yellow Bourbon Arabica</span>
+            </div>
+
+            <div class="space-y-7">
+              <!-- Item 1 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Old Money Pour-Over</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 18</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Single-origin Yellow Bourbon from Sul de Minas, slow-dripped with notes of dark chocolate & toasted hazelnut.
+                </p>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Signature Two Hearts Mocha</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 24</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Double espresso, velvety steamed milk, artisanal Brazilian cacao, and a delicate touch of Madagascar vanilla.
+                </p>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Iced Maple Pecan Cream Latte</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 26</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Cold-extracted espresso over crystal ice, infused with pure Vermont maple syrup and topped with pecan cold foam.
+                </p>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Floripa Citrus Cold Brew</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 22</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  18-hour steeped cold brew infused with fresh Sicilian lemon peel and organic rosemary from our garden.
+                </p>
+              </div>
+
+              <!-- Item 5 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Golden Cardamom Chai</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 20</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Spiced black tea simmered with fresh ginger, green cardamom, clove, and silky barista oat milk.
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- CATEGORY 2: SANDWICHES -->
+          <div class="menu-category-block" data-category-id="sandwiches">
+            <div class="border-b-2 border-[#D4A373] pb-3 mb-8 flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-[#4A0E0E]">
+                SANDWICHES
+              </h2>
+              <span class="text-xs font-sans italic text-[#D4A373]">Daily Levain Fermentation</span>
+            </div>
+
+            <div class="space-y-7">
+              
+              <!-- DESTAQUE VISUAL EXIGIDO: X-Everything Burger -->
+              <div class="bg-[#D4A373]/15 border-l-[3px] border-[#4A0E0E] p-5 rounded-[2px] shadow-sm relative">
+                <div class="absolute -top-2.5 right-4 bg-[#4A0E0E] text-[#FDFBF7] text-[9px] tracking-[0.22em] uppercase font-bold px-2.5 py-0.5 rounded-[2px]">
+                  Chef's Masterpiece
+                </div>
+                <div class="flex items-baseline justify-between menu-dots-dark pb-1">
+                  <span class="font-serif text-xl text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7] sm:bg-transparent">X-Everything Burger</span>
+                  <span class="font-serif text-xl text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7] sm:bg-transparent">R$ 48</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/85 font-sans leading-relaxed pt-1.5 font-normal">
+                  Our legendary handcrafted blend: 180g Angus beef, melted Serra do Salitre raw milk cheese, crispy artisanal bacon, caramelized onions, house truffle aioli & organic arugula on a freshly baked brioche bun.
+                </p>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">The Manhattan Club</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 42</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Roasted turkey breast, crispy smoked pancetta, vine-ripened tomatoes, butter lettuce, and herb Dijon mayonnaise on toasted sourdough.
+                </p>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Floripa Coastal Toast</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 44</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Mashed Hass avocado, house cured Gravlax salmon, poached farm egg, microgreens, and extra virgin olive oil on levain toast.
+                </p>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Truffled Grilled Cheese</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 38</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Three-cheese blend (Canastra, Gruyère, and Mozzarella) melted to golden perfection with black truffle butter.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- CATEGORY 3: SAVORY SNACKS -->
+          <div class="menu-category-block" data-category-id="savory">
+            <div class="border-b-2 border-[#D4A373] pb-3 mb-8 flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-[#4A0E0E]">
+                SAVORY SNACKS
+              </h2>
+              <span class="text-xs font-sans italic text-[#D4A373]">Brazilian Bakery Sophistication</span>
+            </div>
+
+            <div class="space-y-7">
+              <!-- Item 1 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Artisanal Pão de Queijo Waffle</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 24</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Crispy Canastra cheese dough pressed into a waffle, served with whipped requeijão cream and wildflower organic honey.
+                </p>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Heirloom Quiche Lorraine</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 28</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Flaky butter crust filled with smoked artisanal bacon, caramelized leeks, nutmeg, and aged Gruyère custard.
+                </p>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Rosemary & Sea Salt Scone</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 20</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Warm savory scone baked with fresh rosemary from our garden, served with cultured butter and herbed goat cheese.
+                </p>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Braised Beef Croissant</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 32</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  French Normandy butter croissant stuffed with 12-hour slow braised Angus rib and melted smoked provolone.
+                </p>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- CATEGORY 4: CAKES & DESSERTS -->
+          <div class="menu-category-block" data-category-id="desserts">
+            <div class="border-b-2 border-[#D4A373] pb-3 mb-8 flex items-baseline justify-between">
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-wide text-[#4A0E0E]">
+                CAKES & DESSERTS
+              </h2>
+              <span class="text-xs font-sans italic text-[#D4A373]">Ancestral Confectionery</span>
+            </div>
+
+            <div class="space-y-7">
+              
+              <!-- DESTAQUE VISUAL EXIGIDO: Three-Milk Cream Cake -->
+              <div class="bg-[#4A0E0E]/8 border-l-[3px] border-[#D4A373] p-5 rounded-[2px] shadow-sm relative">
+                <div class="absolute -top-2.5 right-4 bg-[#D4A373] text-[#4A0E0E] text-[9px] tracking-[0.22em] uppercase font-bold px-2.5 py-0.5 rounded-[2px]">
+                  Most Loved
+                </div>
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-xl text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7] sm:bg-transparent">Three-Milk Cream Cake</span>
+                  <span class="font-serif text-xl text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7] sm:bg-transparent">R$ 32</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/85 font-sans leading-relaxed pt-1.5 font-normal">
+                  Our iconic Tres Leches sponge soaked in Madagascar vanilla-infused sweet creams, crowned with cloud-like burnt Italian meringue and fresh seasonal berries.
+                </p>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Old Fashioned Pecan Pie</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 30</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Southern American recipe with toasted pecans and brown butter filling, served warm with artisanal vanilla bean gelato.
+                </p>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Classic NY Guava Cheesecake</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 34</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Creamy New York style baked cheesecake paired with a velvety Brazilian goiabada (guava) cabernet wine reduction.
+                </p>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="group">
+                <div class="flex items-baseline justify-between menu-dots pb-1">
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pr-2 bg-[#FDFBF7]">Dark Cacao & Sea Salt Brownie</span>
+                  <span class="font-serif text-lg text-[#4A0E0E] font-bold pl-2 bg-[#FDFBF7]">R$ 26</span>
+                </div>
+                <p class="text-xs text-[#2D2424]/75 font-sans leading-relaxed pt-1 font-light">
+                  Fudgy 70% Belgian dark chocolate brownie baked with toasted walnuts, finished with Maldon flaky sea salt.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Editorial Menu Footer Notice -->
+        <div class="mt-20 pt-10 border-t border-[#D4A373]/30 text-center max-w-2xl mx-auto">
+          <i data-lucide="info" class="w-4 h-4 text-[#D4A373] mx-auto mb-2"></i>
+          <p class="text-xs text-[#2D2424]/70 font-sans leading-relaxed">
+            Please inform our baristas of any food allergies or dietary restrictions. Oat milk and lactose-free milk substitutions are available for all handcrafted espresso beverages upon request.
+          </p>
+        </div>
+
+      </div>
+      <!-- END VIEW 2: MENU -->
+
+    </main>
+
+
+    <!-- ==========================================
+         4. FOOTER
+         ========================================== -->
+    <footer class="bg-[#4A0E0E] text-[#FDFBF7] pt-16 pb-12 mt-16 border-t border-[#D4A373]/40">
+      <div class="max-w-7xl mx-auto px-6">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#D4A373]/25">
+          
+          <!-- Brand Column -->
+          <div class="md:col-span-5 space-y-6 text-left">
+            <div class="flex items-center gap-3">
+              <!-- Intertwined Hearts SVG (Gold on Wine background) -->
+              <svg viewBox="0 0 100 100" class="w-10 h-10 stroke-[#D4A373] fill-none stroke-[2.2]">
+                <path d="M 38 32 C 38 18, 18 18, 18 32 C 18 48, 45 66, 45 66 C 45 66, 52 56, 56 48" />
+                <path d="M 45 44 C 49 36, 58 35, 58 35 C 58 18, 78 18, 78 32 C 78 48, 55 66, 55 66 C 55 66, 28 48, 28 32 C 28 25, 32 20, 38 20" />
+              </svg>
+              <span class="font-serif text-2xl tracking-wider font-bold text-[#FDFBF7] uppercase">
+                Two Hearts
+              </span>
+            </div>
+
+            <p class="font-sans text-sm text-[#FDFBF7]/80 font-light max-w-sm leading-relaxed">
+              A cozy American Old Money coffeehouse sanctuary infused with the warmth of Brazilian hospitality. Handcrafted daily in Santa Catarina.
+            </p>
+
+            <!-- ASSINATURA EXATA OBRIGATÓRIA -->
+            <div class="pt-2">
+              <p class="font-serif italic text-lg sm:text-xl text-[#D4A373] font-normal tracking-wide">
+                “Serving sweet memories for over 7 years.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Navigation Links -->
+          <div class="md:col-span-3 space-y-4 text-left">
+            <span class="text-xs tracking-[0.25em] uppercase font-bold text-[#D4A373] block mb-2">Explore</span>
+            <ul class="space-y-2.5 text-xs tracking-widest uppercase font-medium text-[#FDFBF7]/85">
+              <li><a href="#home" onclick="document.getElementById('nav-home-link').click();" class="hover:text-[#D4A373] transition-colors">The Experience</a></li>
+              <li><a href="#section-story" onclick="document.getElementById('nav-story-link').click();" class="hover:text-[#D4A373] transition-colors">Our Heritage</a></li>
+              <li><a href="#section-rebecca" onclick="document.getElementById('nav-story-link').click();" class="hover:text-[#D4A373] transition-colors">Rebecca Santana</a></li>
+              <li><a href="#menu" onclick="document.getElementById('nav-menu-link').click();" class="hover:text-[#D4A373] transition-colors">Editorial Menu</a></li>
+            </ul>
+          </div>
+
+          <!-- Location & Contact -->
+          <div class="md:col-span-4 space-y-4 text-left">
+            <span class="text-xs tracking-[0.25em] uppercase font-bold text-[#D4A373] block mb-2">Florianópolis Sanctuary</span>
+            <p class="text-xs sm:text-sm font-sans text-[#FDFBF7]/80 font-light leading-relaxed">
+              Rua Bocaiúva, 2125 — Centro<br />
+              Florianópolis — SC, 88015-530<br />
+              Brazil
+            </p>
+            <div class="pt-2 flex items-center gap-4 text-xs font-mono text-[#D4A373]">
+              <span>EST. 2018</span>
+              <span>•</span>
+              <span>100% SPECIALTY ARABICA</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Legal & Credits -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#FDFBF7]/60 font-light">
+          <p>© 2025 Two Hearts Coffeehouse Florianópolis. All rights reserved.</p>
+          <p class="flex items-center gap-1.5">
+            <span>Crafted with</span>
+            <i data-lucide="heart" class="w-3 h-3 text-[#D4A373] fill-[#D4A373]"></i>
+            <span>for Vibe Studio editorial excellence</span>
+          </p>
+        </div>
+
+      </div>
+    </footer>
+
+
+    <!-- =========================================================================
+         JAVASCRIPT & GSAP INTERACTIVE LOGIC (WRAPPED IN DOMCONTENTLOADED)
+         ========================================================================= -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // Explicitly Register GSAP Plugins
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero Title Letter-by-Letter Reveal
+        gsap.from(".hero-letter", {
+          y: 85,
+          opacity: 0,
+          rotateZ: 4,
+          stagger: 0.038,
+          duration: 1.15,
+          ease: "power4.out",
+          clearProps: "all"
+        });
+
+        gsap.from("#hero-subtitle", {
+          opacity: 0,
+          y: 22,
+          duration: 1,
+          delay: 0.55,
+          ease: "power3.out"
+        });
+
+        gsap.from("#hero-copy", {
+          opacity: 0,
+          y: 30,
+          duration: 1,
+          delay: 0.75,
+          ease: "power3.out"
+        });
+
+        // 2. Smooth Scroll Reveal of Sections
+        const scrollSections = document.querySelectorAll('.gsap-scroll-section');
+        scrollSections.forEach(function(sec) {
+          gsap.from(sec, {
+            scrollTrigger: {
+              trigger: sec,
+              start: "top 88%",
+              toggleActions: "play none none none"
+            },
+            opacity: 0,
+            y: 40,
+            duration: 0.95,
+            ease: "power3.out"
+          });
+        });
+
+        // 3. CTA Menu Button Hover Scale Animation
+        const menuBtn = document.getElementById('nav-menu-btn');
+        if (menuBtn) {
+          menuBtn.addEventListener('mouseenter', function() {
+            gsap.to(menuBtn, { scale: 1.06, duration: 0.28, ease: "power2.out" });
+          });
+          menuBtn.addEventListener('mouseleave', function() {
+            gsap.to(menuBtn, { scale: 1, duration: 0.28, ease: "power2.out" });
+          });
+        }
+
+        // 4. View Switching State Engine (Home vs Editorial Menu)
+        const viewHome = document.getElementById('view-home');
+        const viewMenu = document.getElementById('view-menu');
+        const menuBtnText = document.getElementById('nav-menu-btn-text');
+        let activeView = 'home';
+
+        function navigateToView(targetView) {
+          if (activeView === targetView) return;
+
+          const outgoing = activeView === 'home' ? viewHome : viewMenu;
+          const incoming = targetView === 'home' ? viewHome : viewMenu;
+
+          gsap.to(outgoing, {
+            opacity: 0,
+            y: targetView === 'menu' ? -20 : 20,
+            duration: 0.32,
+            ease: "power2.in",
+            onComplete: function() {
+              outgoing.style.display = 'none';
+              incoming.style.display = 'block';
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+
+              gsap.fromTo(incoming,
+                { opacity: 0, y: targetView === 'menu' ? 30 : -30 },
+                { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
+              );
+
+              activeView = targetView;
+              menuBtnText.textContent = activeView === 'home' ? 'Menu' : 'The Experience';
+
+              // Refresh Lucide icons and GSAP ScrollTrigger
+              lucide.createIcons();
+              ScrollTrigger.refresh();
+            }
+          });
+        }
+
+        // Bind Nav Button Actions
+        if (menuBtn) {
+          menuBtn.addEventListener('click', function() {
+            navigateToView(activeView === 'home' ? 'menu' : 'home');
+          });
+        }
+
+        const brandLogoBtn = document.getElementById('brand-logo-btn');
+        if (brandLogoBtn) {
+          brandLogoBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToView('home');
+          });
+        }
+
+        const heroExploreBtn = document.getElementById('hero-explore-btn');
+        if (heroExploreBtn) {
+          heroExploreBtn.addEventListener('click', function() {
+            navigateToView('menu');
+          });
+        }
+
+        const navHomeLink = document.getElementById('nav-home-link');
+        if (navHomeLink) {
+          navHomeLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToView('home');
+          });
+        }
+
+        const navMenuLink = document.getElementById('nav-menu-link');
+        if (navMenuLink) {
+          navMenuLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            navigateToView('menu');
+          });
+        }
+
+        const navStoryLink = document.getElementById('nav-story-link');
+        if (navStoryLink) {
+          navStoryLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (activeView !== 'home') {
+              navigateToView('home');
+              setTimeout(function() {
+                const storyEl = document.getElementById('section-story');
+                if (storyEl) storyEl.scrollIntoView({ behavior: 'smooth' });
+              }, 400);
+            } else {
+              const storyEl = document.getElementById('section-story');
+              if (storyEl) storyEl.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        }
+
+        const navLocationLink = document.getElementById('nav-location-link');
+        if (navLocationLink) {
+          navLocationLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (activeView !== 'home') {
+              navigateToView('home');
+              setTimeout(function() {
+                const locEl = document.getElementById('section-location');
+                if (locEl) locEl.scrollIntoView({ behavior: 'smooth' });
+              }, 400);
+            } else {
+              const locEl = document.getElementById('section-location');
+              if (locEl) locEl.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        }
+
+        // 5. Menu Category Filtering Pills
+        const filterBtns = document.querySelectorAll('.menu-filter-btn');
+        filterBtns.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            filterBtns.forEach(function(b) {
+              b.classList.remove('bg-[#4A0E0E]', 'text-[#FDFBF7]', 'border-[#4A0E0E]');
+              b.classList.add('bg-[#FDFBF7]', 'text-[#4A0E0E]', 'border-[#D4A373]/50');
+            });
+            btn.classList.remove('bg-[#FDFBF7]', 'text-[#4A0E0E]', 'border-[#D4A373]/50');
+            btn.classList.add('bg-[#4A0E0E]', 'text-[#FDFBF7]', 'border-[#4A0E0E]');
+
+            const targetCat = btn.getAttribute('data-category');
+            const blocks = document.querySelectorAll('.menu-category-block');
+
+            blocks.forEach(function(blk) {
+              if (targetCat === 'all' || blk.getAttribute('data-category-id') === targetCat) {
+                blk.style.display = 'block';
+                gsap.fromTo(blk, { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4 });
+              } else {
+                blk.style.display = 'none';
+              }
+            });
+            ScrollTrigger.refresh();
+          });
+        });
+
+        // 6. Mandatory Final Lucide Icon Initialization Call
+        lucide.createIcons();
+      });
+    </script>
+  </body>
+</html>

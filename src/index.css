@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --font-signature: 'Herr Von Muellerhoff', cursive;
+
+  --color-cream: #FDFBF7;
+  --color-wine: #4A0E0E;
+  --color-gold: #D4A373;
+  --color-charcoal: #2D2424;
+}
+
+body {
+  background-color: #FDFBF7;
+  color: #2D2424;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  /* Subtle warm paper grain background via pure CSS */
+  background-image: radial-gradient(#D4A373 0.4px, transparent 0.4px), radial-gradient(#4A0E0E 0.3px, #FDFBF7 0.3px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  background-attachment: fixed;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4A373;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4A0E0E;
+}
+
+/* Editorial selection style */
+::selection {
+  background-color: #4A0E0E;
+  color: #FDFBF7;
+}
+
